@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors</title>
+  </head>
+  <body>
+    <button onclick="playGame('Rock')">Rock</button>
+    <button onclick="playGame('Paper')">Paper</button>
+    <button onclick="playGame('Scissors')">Scissors</button>
+    <button onclick="resetScore()">Reset</button>
+
+    <script>
+      // ✅ Load score from localStorage if it exists
+      let score = JSON.parse(localStorage.getItem("score")) || {
+        wins: 0,
+        looses: 0,
+        tie: 0,
+      };
+
+      function playGame(playerMove) {
+        const computerMove = computerPickMove();
+        let result = "";
+
+        if (playerMove === "Rock") {
+          if (computerMove === "Rock") result = "You Tie.";
+          else if (computerMove === "Paper") result = "You Loose.";
+          else result = "You Win.";
+        } else if (playerMove === "Paper") {
+          if (computerMove === "Rock") result = "You Win.";
+          else if (computerMove === "Paper") result = "You Tie.";
+          else result = "You Loose.";
+        } else if (playerMove === "Scissors") {
+          if (computerMove === "Rock") result = "You Loose.";
+          else if (computerMove === "Paper") result = "You Win.";
+          else result = "You Tie.";
+        }
+
+        // ✅ Update score
+        if (result === "You Win.") score.wins++;
+        else if (result === "You Loose.") score.looses++;
+        else score.tie++;
+
+        // ✅ Save updated score to localStorage
+        localStorage.setItem("score", JSON.stringify(score));
+
+        alert(
+          `You chose ${playerMove}, computer chose ${computerMove}. ${result}
+Wins: ${score.wins}, Looses: ${score.looses}, Tie: ${score.tie}`
+        );
+      }
+
+      function computerPickMove() {
+        const randomMove = Math.floor(Math.random() * 3);
+        if (randomMove === 0) return "Rock";
+        else if (randomMove === 1) return "Paper";
+        else return "Scissors";
+      }
+
+      function resetScore() {
+        score = { wins: 0, looses: 0, tie: 0 };
+        localStorage.setItem("score", JSON.stringify(score));
+        alert("Score has been reset!");
+      }
+    </script>
+  </body>
+</html>
